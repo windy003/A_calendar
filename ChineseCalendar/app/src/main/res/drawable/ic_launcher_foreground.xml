@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 日历图标 -->
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M30,30h48v12h-48z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,42h48v36h-48z" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M30,42h48v36h-48z"
+        android:strokeWidth="2"
+        android:strokeColor="#C62828"
+        android:fillAlpha="0" />
+    <path
+        android:fillColor="#212121"
+        android:pathData="M44,52h20v18h-20z"
+        android:fillAlpha="0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#C62828" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M48,56 L52,56 L52,60 L48,60Z" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M56,56 L60,56 L60,60 L56,60Z" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M48,64 L52,64 L52,68 L48,68Z" />
+    <path
+        android:fillColor="#757575"
+        android:pathData="M56,64 L60,64 L60,68 L56,68Z" />
+</vector>
