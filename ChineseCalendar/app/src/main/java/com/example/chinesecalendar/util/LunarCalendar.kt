@@ -68,7 +68,8 @@ object LunarCalendar {
         var sum = 348
         val info = LUNAR_INFO[idx]
         var bit = 0x8000
-        while (bit >= 0x8) {
+        // 月份大小标志只占 bit[15:4]，bit[3:0] 是闰月月份，不能用 >= 0x8
+        while (bit > 0x8) {
             if (info and bit.toLong() != 0L) sum += 1
             bit = bit shr 1
         }
@@ -99,52 +100,7 @@ object LunarCalendar {
     }
 
     /** 公历转农历 */
-    fun solarToLunar(solarDate: LocalDate): LunarDate {
-        val baseDate = LocalDate.of(1900, 1, 31) // 1900年正月初一
-        var offset = ChronoUnit.DAYS.between(baseDate, solarDate).toInt()
-
-        // 计算农历年
-        var lunarYear = 1900
-        var daysInYear: Int
-        while (lunarYear < 2100) {
-            daysInYear = lunarYearDays(lunarYear)
-            if (offset < daysInYear) break
-            offset -= daysInYear
-            lunarYear++
-        }
-
-        // 计算农历月
-        val leapM = leapMonth(lunarYear)
-        var isLeap = false
-        var lunarMonth = 1
-        var daysInMonth: Int
-
-        for (m in 1..12) {
-            // 闰月
-            if (leapM > 0 && m == leapM + 1 && !isLeap) {
-                daysInMonth = leapMonthDays(lunarYear)
-                isLeap = true
-                lunarMonth = m - 1
-            } else {
-                daysInMonth = lunarMonthDays(lunarYear, m)
-                lunarMonth = m
-                if (isLeap && m == leapM + 1) {
-                    // 已经处理过闰月，继续
-                }
-            }
-
-            if (offset < daysInMonth) break
-            offset -= daysInMonth
-
-            if (isLeap && m == leapM + 1) {
-                isLeap = false
-            }
-        }
-
-        // 简化的闰月判断逻辑
-        val result = calculateLunar(solarDate)
-        return result
-    }
+    fun solarToLunar(solarDate: LocalDate): LunarDate = calculateLunar(solarDate)
 
     /** 更精确的公历转农历实现 */
     private fun calculateLunar(solarDate: LocalDate): LunarDate {
